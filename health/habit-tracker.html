@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water, Walk and Sleep Habit Tracker | ToolNest</title>
+  <meta name="description" content="Track daily water, walking and sleep, and build streaks.">  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolNest">
+  <meta property="og:title" content="Water, Walk and Sleep Habit Tracker | ToolNest">
+  <meta property="og:description" content="Track daily water, walking and sleep, and build streaks.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#9CAF88">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    </head>
+<body class="theme-health">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg tn-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html"><img src="/assets/img/favicon.svg" alt="" width="34" height="34"> ToolNest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="/business/index.html">Business</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/health/index.html">Health &amp; Wellness</a></li>
+                <li class="nav-item"><a class="nav-link" href="/art/index.html">Art Corner</a></li>
+                <li class="nav-item"><a class="nav-link" href="/gifts/index.html">Gifts</a></li>
+                <li class="nav-item"><a class="nav-link" href="/student/index.html">Student</a></li>
+                        <li class="nav-item"><a class="btn btn-tn btn-sm ms-lg-3" href="/login.html" data-auth-link>Log in</a></li>
+              </ul>
+    </div>
+  </div>
+</nav>
+<main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/index.html">Home</a></li><li class="breadcrumb-item"><a href="/health/index.html">Health &amp; Wellness</a></li><li class="breadcrumb-item active" aria-current="page">Habit Tracker</li></ol></nav>        <div class="row align-items-center">
+          <div class="col-md-8"><h1>Habit Tracker</h1><p class="lead mb-0">Track daily water, walking and sleep, and build streaks.</p></div>
+          <div class="col-md-4 d-none d-md-block"><svg class='art hero-art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <path d='M66 24c20 28 34 46 34 66a34 34 0 0 1-68 0c0-20 14-38 34-66z' fill='#8FB3C4' stroke='#3F4A3C' stroke-width='4'/><path d='M48 94c1 10 7 15 15 17' stroke='#FFFFFF' stroke-width='5' fill='none' stroke-linecap='round'/>
+      <rect x='112' y='36' width='66' height='96' rx='9' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/>
+      <path d='M123 60l6 6 10-12M123 86l6 6 10-12M123 112l6 6 10-12' fill='none' stroke='#9CAF88' stroke-width='5' stroke-linecap='round'/><path d='M148 62h18M148 88h18M148 114h18' stroke='#3F4A3C' stroke-width='4' stroke-linecap='round'/></svg></div>
+        </div>
+      </div>
+    </header>
+    <div class="container tool-area">
+<div class="row g-4">
+  <div class="col-lg-5">
+    <form id="form" class="panel">
+      <h2>Log your day</h2>
+      <label class="form-label" for="date">Date</label><input type="date" class="form-control mb-2" id="date" required>
+      <label class="form-label" for="water">💧 Water (glasses, goal 8)</label><input type="number" class="form-control mb-2" id="water" min="0" max="40" step="1" value="0" required>
+      <label class="form-label" for="walk">🚶 Walk (minutes, goal 30)</label><input type="number" class="form-control mb-2" id="walk" min="0" max="1440" step="1" value="0" required>
+      <label class="form-label" for="sleep">😴 Sleep (hours, goal 7)</label><input type="number" class="form-control mb-3" id="sleep" min="0" max="24" step="0.5" value="7" required>
+      <button class="btn btn-tn">Save day</button>
+    </form>
+  </div>
+  <div class="col-lg-7">
+    <div class="row g-3 mb-3 text-center">
+      <div class="col-4"><div class="panel"><div class="stat" id="s-water">0</div><small>Water streak (days)</small></div></div>
+      <div class="col-4"><div class="panel"><div class="stat" id="s-walk">0</div><small>Walk streak (days)</small></div></div>
+      <div class="col-4"><div class="panel"><div class="stat" id="s-sleep">0</div><small>Sleep streak (days)</small></div></div>
+    </div>
+    <div class="panel"><h2>Last 7 days (% of goal)</h2><div class="chart-box"><canvas id="chart" role="img" aria-label="Weekly habit chart"></canvas></div></div>
+  </div>
+  <div class="col-12"><div class="panel"><h2>History</h2><p class="save-note">You are not logged in, so items stay only in this browser. <a href="/login.html">Log in</a> to save them to your account.</p><ul class="item-list" id="saved"></ul></div></div>
+</div>
+    </div>
+    <section class="container content-block">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h2>About the Habit Tracker</h2>
+          <p>Habits become easier when you can see them. This tracker records glasses of water, minutes of walking and hours of sleep for each day, then counts how many days in a row you reached each goal.</p><p>The goals used here (8 glasses, 30 minutes and 7 hours) are simple example targets. Your own needs may differ with age, health, weather and activity.</p>          <h2>How to use it</h2>
+          <ol><li>Choose a date (today is selected automatically).</li><li>Enter water, walking minutes and sleep hours.</li><li>Press Save day. Saving the same date again updates it.</li><li>Watch your streaks and the seven day chart.</li></ol>
+        </div>
+        <div class="col-lg-5">
+          <h2>Common questions</h2>
+                    <details class="faq"><summary>How is a streak counted?</summary><p>It counts consecutive days, ending today or yesterday, on which the goal was reached.</p></details>
+                    <details class="faq"><summary>Where is my data kept?</summary><p>Without login it stays in this browser. When logged in it is saved to your account.</p></details>
+                    <details class="faq"><summary>Should everyone drink 8 glasses?</summary><p>Not necessarily. Ask a doctor if you have a condition that affects fluid intake.</p></details>
+                  </div>
+      </div>
+      <h2 class="mt-4">More tools you may like</h2>
+      <div class="row g-4">
+            <div class="col-sm-6 col-lg-4 tool-item" data-search="appointment planner keep doctor names, dates, times and notes in one upcoming list. doctor visit reminder schedule clinic health &amp; wellness">
+      <a class="card-tn theme-health" href="/health/appointment-planner.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <rect x='44' y='34' width='112' height='100' rx='12' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/><path d='M44 46a12 12 0 0 1 12-12h88a12 12 0 0 1 12 12v16H44z' fill='#9CAF88'/>
+      <path d='M70 22v22M130 22v22' stroke='#3F4A3C' stroke-width='7' stroke-linecap='round'/>
+      <path d='M89 76h22v14h14v22h-14v14H89v-14H75V90h14z' fill='#D98C8C'/><circle cx='164' cy='112' r='24' fill='#E6C675' stroke='#3F4A3C' stroke-width='4'/><path d='M164 99v14l10 7' fill='none' stroke='#3F4A3C' stroke-width='4' stroke-linecap='round'/></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Appointment Planner</span>
+          <span class="card-text-tn">Keep doctor names, dates, times and notes in one upcoming list.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 tool-item" data-search="breathe &amp; relax follow an animated circle to slow your breathing, with a session timer. breathing relax calm meditation timer stress health &amp; wellness">
+      <a class="card-tn theme-health" href="/health/breathing-relax.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <circle cx='100' cy='80' r='64' fill='#9CAF88' opacity='.22'/><circle cx='100' cy='80' r='46' fill='#9CAF88' opacity='.4'/><circle cx='100' cy='80' r='29' fill='#9CAF88'/>
+      <path d='M100 66c14 8 14 22 0 30-14-8-14-22 0-30z' fill='#FFFFFF'/><path d='M100 96c-6-14-20-14-26-10 4 12 16 16 26 10zm0 0c6-14 20-14 26-10-4 12-16 16-26 10z' fill='#F7F3EC'/>
+      <path d='M18 44q12-8 24 0t24 0M136 130q12-8 24 0t24 0' fill='none' stroke='#8FB3C4' stroke-width='4' stroke-linecap='round'/></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Breathe &amp; Relax</span>
+          <span class="card-text-tn">Follow an animated circle to slow your breathing, with a session timer.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 tool-item" data-search="stretch break guide short, gentle stretches with drawings and a timer for study or desk breaks. stretch exercise break neck shoulder back desk study posture health &amp; wellness">
+      <a class="card-tn theme-health" href="/health/stretch-break.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <circle cx='100' cy='38' r='14' fill='#E9B89A' stroke='#3F4A3C' stroke-width='4'/><path d='M100 54v44M100 66L66 32M100 66l34-34M100 98l-24 40M100 98l24 40' fill='none' stroke='#3F4A3C' stroke-width='8' stroke-linecap='round'/>
+      <path d='M40 66q-12 16 0 34M160 66q12 16 0 34' fill='none' stroke='#D98C8C' stroke-width='4' stroke-linecap='round'/><path d='M46 146h108' stroke='#9CAF88' stroke-width='7' stroke-linecap='round'/></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Stretch Break Guide</span>
+          <span class="card-text-tn">Short, gentle stretches with drawings and a timer for study or desk breaks.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+      </div>
+    </section>
+</main>
+<footer class="tn-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <h2 class="h5">ToolNest</h2>
+        <p class="mb-0">A friendly nest of free everyday tools. Most tools work without an account.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="h6">Categories</h2>
+        <ul class="list-unstyled">
+          <li><a href="/business/index.html">Business</a></li><li><a href="/health/index.html">Health &amp; Wellness</a></li><li><a href="/art/index.html">Art Corner</a></li><li><a href="/gifts/index.html">Gifts</a></li><li><a href="/student/index.html">Student</a></li>        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h2 class="h6">Information</h2>
+        <ul class="list-unstyled">
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Use</a></li>
+                    <li><a href="/disclaimer.html">Disclaimer</a></li>
+                  </ul>
+      </div>
+    </div>
+    <p class="small text-center mt-3 mb-0">&copy; 2026 ToolNest</p>
+  </div>
+</footer>
+<div id="toast" class="tn-toast" role="status" aria-live="polite"></div>
+<script>window.TN = {base: "", loggedIn: false, userId: 0};</script>
+<script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/vendor/chart.umd.js"></script>
+<script src="/assets/js/habit.js"></script>
+</body>
+</html>

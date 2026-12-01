@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Name Art Maker with Stylish Fonts | ToolNest</title>
+  <meta name="description" content="Turn a name into stylish artwork with fonts, effects and backgrounds.">  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolNest">
+  <meta property="og:title" content="Free Name Art Maker with Stylish Fonts | ToolNest">
+  <meta property="og:description" content="Turn a name into stylish artwork with fonts, effects and backgrounds.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#9CAF88">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    </head>
+<body class="theme-art">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg tn-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html"><img src="/assets/img/favicon.svg" alt="" width="34" height="34"> ToolNest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="/business/index.html">Business</a></li>
+                <li class="nav-item"><a class="nav-link" href="/health/index.html">Health &amp; Wellness</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/art/index.html">Art Corner</a></li>
+                <li class="nav-item"><a class="nav-link" href="/gifts/index.html">Gifts</a></li>
+                <li class="nav-item"><a class="nav-link" href="/student/index.html">Student</a></li>
+                        <li class="nav-item"><a class="btn btn-tn btn-sm ms-lg-3" href="/login.html" data-auth-link>Log in</a></li>
+              </ul>
+    </div>
+  </div>
+</nav>
+<main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/index.html">Home</a></li><li class="breadcrumb-item"><a href="/art/index.html">Art Corner</a></li><li class="breadcrumb-item active" aria-current="page">Name Art Maker</li></ol></nav>        <div class="row align-items-center">
+          <div class="col-md-8"><h1>Name Art Maker</h1><p class="lead mb-0">Turn a name into stylish artwork with fonts, effects and backgrounds.</p></div>
+          <div class="col-md-4 d-none d-md-block"><svg class='art hero-art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <rect x='28' y='36' width='144' height='88' rx='16' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/><text x='100' y='96' font-family='Pacifico,cursive' font-size='42' text-anchor='middle' fill='#D98C8C'>Aa</text><path d='M56 108q44 12 88 0' fill='none' stroke='#E6C675' stroke-width='5' stroke-linecap='round'/>
+      <path d='M164 16l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='#E6C675'/><path d='M34 124l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='#B7A7CF'/></svg></div>
+        </div>
+      </div>
+    </header>
+    <div class="container tool-area">
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="panel">
+      <h2>Design</h2>
+      <label class="form-label" for="name">Name</label><input class="form-control mb-2" id="name" maxlength="20" value="Ayesha">
+      <label class="form-label" for="sub">Small line (optional)</label><input class="form-control mb-2" id="sub" maxlength="40" value="dream big">
+      <label class="form-label" for="font">Font</label><select class="form-select mb-2" id="font"><option>Pacifico</option><option>Dancing Script</option><option>Playfair Display</option><option>Bebas Neue</option><option>Poppins</option></select>
+      <label class="form-label" for="effect">Effect</label><select class="form-select mb-2" id="effect"><option value="shadow">3D shadow</option><option value="neon">Neon glow</option><option value="gold">Golden</option><option value="rainbow">Rainbow</option><option value="outline">Outline</option></select>
+      <label class="form-label" for="bg">Background</label><select class="form-select mb-3" id="bg"><option value="cream">Cream flowers</option><option value="night">Night stars</option><option value="sage">Sage dots</option><option value="blush">Blush hearts</option></select>
+      <button type="button" class="btn btn-tn" id="png">Download PNG</button>
+    </div>
+  </div>
+  <div class="col-lg-7"><div class="canvas-wrap"><canvas id="canvas" aria-label="Name art preview"></canvas></div></div>
+</div>
+    </div>
+    <section class="container content-block">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h2>About the Name Art Maker</h2>
+          <p>Name art makes a simple, personal picture for a profile, a bag tag, a room sign or a gift.</p><p>Try different fonts and effects. Short names usually look best large and bold.</p>          <h2>How to use it</h2>
+          <ol><li>Type a name and an optional small line.</li><li>Choose a font and an effect.</li><li>Pick a background colour style.</li><li>Download the PNG.</li></ol>
+        </div>
+        <div class="col-lg-5">
+          <h2>Common questions</h2>
+                    <details class="faq"><summary>What size is the image?</summary><p>A square 1080 by 1080 pixels.</p></details>
+                    <details class="faq"><summary>Can I write in Urdu?</summary><p>The included fonts are made for English letters, so Urdu may not look as expected.</p></details>
+                    <details class="faq"><summary>Is there a watermark?</summary><p>No.</p></details>
+                  </div>
+      </div>
+      <h2 class="mt-4">More tools you may like</h2>
+      <div class="row g-4">
+            <div class="col-sm-6 col-lg-4 tool-item" data-search="quote image maker make quote images with fonts, colours and backgrounds, then download a png. quote poster image text font background social art corner">
+      <a class="card-tn theme-art" href="/art/quote-maker.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <rect x='32' y='28' width='136' height='94' rx='14' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/><path d='M62 122l-4 20 28-20' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4' stroke-linejoin='round'/>
+      <text x='60' y='88' font-family='Georgia,serif' font-size='64' fill='#D98C8C'>&#8220;</text><path d='M94 58h54M94 74h54M94 90h34' stroke='#9CAF88' stroke-width='6' stroke-linecap='round'/>
+      <circle cx='170' cy='28' r='15' fill='#E6C675'/><circle cx='28' cy='124' r='10' fill='#B7A7CF'/></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Quote Image Maker</span>
+          <span class="card-text-tn">Make quote images with fonts, colours and backgrounds, then download a PNG.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 tool-item" data-search="photo collage maker combine two to four photos into one collage with borders and a caption. photo collage pictures grid frame memories art corner">
+      <a class="card-tn theme-art" href="/art/collage-maker.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <rect x='36' y='24' width='128' height='112' rx='8' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/><rect x='46' y='34' width='52' height='92' fill='#8FB3C4'/><rect x='106' y='34' width='48' height='42' fill='#E9B89A'/><rect x='106' y='84' width='48' height='42' fill='#9CAF88'/>
+      <circle cx='62' cy='54' r='9' fill='#E6C675'/><path d='M46 126l22-34 14 20 8-10 8 24z' fill='#3F4A3C'/><path d='M130 66c-14-9-12-24 0-16 12-8 14 7 0 16z' fill='#D98C8C'/><path d='M112 120l14-22 20 22z' fill='#FFFFFF'/></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Photo Collage Maker</span>
+          <span class="card-text-tn">Combine two to four photos into one collage with borders and a caption.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 tool-item" data-search="invoice maker create a professional invoice, add items, tax and discount, then download it as a pdf. invoice generator bill receipt pdf business">
+      <a class="card-tn theme-business" href="/business/invoice-maker.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <path d='M62 20h76v120l-13-9-12 9-13-9-13 9-12-9-13 9z' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4' stroke-linejoin='round'/>
+      <path d='M76 42h34M76 62h48M76 76h48M76 90h30' stroke='#9CAF88' stroke-width='6' stroke-linecap='round'/>
+      <circle cx='140' cy='104' r='24' fill='#E6C675' stroke='#3F4A3C' stroke-width='4'/><text x='140' y='112' font-size='22' font-weight='700' text-anchor='middle' fill='#3F4A3C'>Rs</text></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Invoice Maker</span>
+          <span class="card-text-tn">Create a professional invoice, add items, tax and discount, then download it as a PDF.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+      </div>
+    </section>
+</main>
+<footer class="tn-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <h2 class="h5">ToolNest</h2>
+        <p class="mb-0">A friendly nest of free everyday tools. Most tools work without an account.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="h6">Categories</h2>
+        <ul class="list-unstyled">
+          <li><a href="/business/index.html">Business</a></li><li><a href="/health/index.html">Health &amp; Wellness</a></li><li><a href="/art/index.html">Art Corner</a></li><li><a href="/gifts/index.html">Gifts</a></li><li><a href="/student/index.html">Student</a></li>        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h2 class="h6">Information</h2>
+        <ul class="list-unstyled">
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Use</a></li>
+                    <li><a href="/disclaimer.html">Disclaimer</a></li>
+                  </ul>
+      </div>
+    </div>
+    <p class="small text-center mt-3 mb-0">&copy; 2026 ToolNest</p>
+  </div>
+</footer>
+<div id="toast" class="tn-toast" role="status" aria-live="polite"></div>
+<script>window.TN = {base: "", loggedIn: false, userId: 0};</script>
+<script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/vendor/fabric.min.js"></script>
+<script src="/assets/js/nameart.js"></script>
+</body>
+</html>
