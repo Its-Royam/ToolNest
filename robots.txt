@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://toolnest-royam.netlify.app/sitemap.xml
