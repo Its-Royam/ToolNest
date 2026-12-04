@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Class Timetable Maker | ToolNest</title>
+  <meta name="description" content="Build a weekly class timetable and print it.">  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolNest">
+  <meta property="og:title" content="Free Class Timetable Maker | ToolNest">
+  <meta property="og:description" content="Build a weekly class timetable and print it.">
+  <meta property="og:image" content="/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#9CAF88">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="canonical" href="https://toolnest-royam.netlify.app/student/timetable">
+</head>
+<body class="theme-student">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg tn-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html"><img src="/assets/img/favicon.svg" alt="" width="34" height="34"> ToolNest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="/business/index.html">Business</a></li>
+                <li class="nav-item"><a class="nav-link" href="/health/index.html">Health &amp; Wellness</a></li>
+                <li class="nav-item"><a class="nav-link" href="/art/index.html">Art Corner</a></li>
+                <li class="nav-item"><a class="nav-link" href="/gifts/index.html">Gifts</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/student/index.html">Student</a></li>
+                        <li class="nav-item"><a class="btn btn-tn btn-sm ms-lg-3" href="/login.html" data-auth-link>Log in</a></li>
+              </ul>
+    </div>
+  </div>
+</nav>
+<main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/index.html">Home</a></li><li class="breadcrumb-item"><a href="/student/index.html">Student</a></li><li class="breadcrumb-item active" aria-current="page">Timetable Maker</li></ol></nav>        <div class="row align-items-center">
+          <div class="col-md-8"><h1>Timetable Maker</h1><p class="lead mb-0">Build a weekly class timetable and print it.</p></div>
+          <div class="col-md-4 d-none d-md-block"><svg class='art hero-art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <rect x='30' y='30' width='126' height='104' rx='10' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/><path d='M30 54h126M72 54v80M114 54v80M30 80h126M30 107h126' stroke='#9CAF88' stroke-width='3'/>
+      <rect x='35' y='59' width='32' height='16' rx='3' fill='#E9B89A'/><rect x='77' y='85' width='32' height='17' rx='3' fill='#8FB3C4'/><rect x='119' y='59' width='32' height='16' rx='3' fill='#B7A7CF'/>
+      <circle cx='158' cy='112' r='28' fill='#E6C675' stroke='#3F4A3C' stroke-width='5'/><path d='M158 96v17h13' fill='none' stroke='#3F4A3C' stroke-width='4' stroke-linecap='round'/></svg></div>
+        </div>
+      </div>
+    </header>
+    <div class="container tool-area">
+<form id="form" class="panel no-print">
+  <h2>Add a class</h2>
+  <div class="row g-2">
+    <div class="col-6 col-md-2"><label class="form-label" for="day">Day</label><select class="form-select" id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label" for="start">Starts</label><input type="time" class="form-control" id="start" value="09:00" required></div>
+    <div class="col-6 col-md-2"><label class="form-label" for="end">Ends</label><input type="time" class="form-control" id="end" value="10:00" required></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="subject">Subject</label><input class="form-control" id="subject" maxlength="50" required></div>
+    <div class="col-8 col-md-2"><label class="form-label" for="room">Room</label><input class="form-control" id="room" maxlength="30"></div>
+    <div class="col-4 col-md-1 d-flex align-items-end"><button class="btn btn-tn w-100 px-1">Add</button></div>
+  </div>
+</form>
+<div class="panel mt-4"><div class="d-flex justify-content-between align-items-center"><h2>My week</h2><button type="button" class="btn btn-outline-tn btn-sm no-print" onclick="window.print()">Print / PDF</button></div><div class="week-grid" id="week"></div></div>
+    </div>
+    <section class="container content-block">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h2>About the Timetable Maker</h2>
+          <p>A visible weekly timetable shows classes, labs and free slots at a glance, which makes it easier to plan study time.</p><p>Add classes one at a time. They are arranged by day and start time automatically.</p>          <h2>How to use it</h2>
+          <ol><li>Pick the day and times.</li><li>Enter the subject and room.</li><li>Press Add class.</li><li>Print the timetable or save it as PDF from the print window.</li></ol>
+        </div>
+        <div class="col-lg-5">
+          <h2>Common questions</h2>
+                    <details class="faq"><summary>Where is the timetable saved?</summary><p>In this browser on this device.</p></details>
+                    <details class="faq"><summary>How do I delete a class?</summary><p>Press the × on the class card.</p></details>
+                    <details class="faq"><summary>Can I add weekend classes?</summary><p>Yes, Saturday and Sunday are included.</p></details>
+                  </div>
+      </div>
+      <h2 class="mt-4">More tools you may like</h2>
+      <div class="row g-4">
+            <div class="col-sm-6 col-lg-4 tool-item" data-search="gpa calculator calculate semester gpa and cgpa from credit hours and grades. gpa cgpa grade credit hours university semester student">
+      <a class="card-tn theme-student" href="/student/gpa-calculator.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <path d='M100 26l76 28-76 28-76-28z' fill='#3F4A3C'/><path d='M58 70v30c22 18 62 18 84 0V70l-42 15z' fill='#9CAF88'/><path d='M166 58v40' stroke='#E6C675' stroke-width='5'/><circle cx='166' cy='104' r='9' fill='#E6C675'/>
+      <rect x='62' y='116' width='76' height='28' rx='14' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='3'/><text x='100' y='136' font-size='18' font-weight='700' text-anchor='middle' fill='#3F4A3C'>GPA 4.0</text></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">GPA Calculator</span>
+          <span class="card-text-tn">Calculate semester GPA and CGPA from credit hours and grades.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 tool-item" data-search="to-do list keep assignments and tasks with due dates and tick them off. todo task assignment checklist deadline student">
+      <a class="card-tn theme-student" href="/student/todo-list.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <rect x='52' y='26' width='96' height='116' rx='10' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4'/><rect x='78' y='17' width='44' height='19' rx='6' fill='#3F4A3C'/>
+      <rect x='66' y='52' width='17' height='17' rx='4' fill='#9CAF88'/><rect x='66' y='80' width='17' height='17' rx='4' fill='#9CAF88'/><rect x='66' y='108' width='17' height='17' rx='4' fill='none' stroke='#3F4A3C' stroke-width='3'/>
+      <path d='M70 60l4 4 6-8M70 88l4 4 6-8' fill='none' stroke='#FFFFFF' stroke-width='3'/><path d='M92 61h42M92 89h42M92 117h28' stroke='#3F4A3C' stroke-width='5' stroke-linecap='round'/>
+      <path d='M166 52l14 8-30 56-14 8 0-16z' fill='#E6C675' stroke='#3F4A3C' stroke-width='3' stroke-linejoin='round'/></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">To-Do List</span>
+          <span class="card-text-tn">Keep assignments and tasks with due dates and tick them off.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 tool-item" data-search="invoice maker create a professional invoice, add items, tax and discount, then download it as a pdf. invoice generator bill receipt pdf business">
+      <a class="card-tn theme-business" href="/business/invoice-maker.html">
+        <span class="card-art"><svg class='art' viewBox='0 0 200 160' aria-hidden='true' focusable='false' xmlns='http://www.w3.org/2000/svg'>
+      <path d='M62 20h76v120l-13-9-12 9-13-9-13 9-12-9-13 9z' fill='#FFFFFF' stroke='#3F4A3C' stroke-width='4' stroke-linejoin='round'/>
+      <path d='M76 42h34M76 62h48M76 76h48M76 90h30' stroke='#9CAF88' stroke-width='6' stroke-linecap='round'/>
+      <circle cx='140' cy='104' r='24' fill='#E6C675' stroke='#3F4A3C' stroke-width='4'/><text x='140' y='112' font-size='22' font-weight='700' text-anchor='middle' fill='#3F4A3C'>Rs</text></svg></span>
+        <span class="card-body-tn">
+          <span class="card-title-tn">Invoice Maker</span>
+          <span class="card-text-tn">Create a professional invoice, add items, tax and discount, then download it as a PDF.</span>
+          <span class="card-link-tn">Open tool &rarr;</span>
+        </span>
+      </a>
+    </div>
+      </div>
+    </section>
+</main>
+<footer class="tn-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <h2 class="h5">ToolNest</h2>
+        <p class="mb-0">A friendly nest of free everyday tools. Most tools work without an account.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="h6">Categories</h2>
+        <ul class="list-unstyled">
+          <li><a href="/business/index.html">Business</a></li><li><a href="/health/index.html">Health &amp; Wellness</a></li><li><a href="/art/index.html">Art Corner</a></li><li><a href="/gifts/index.html">Gifts</a></li><li><a href="/student/index.html">Student</a></li>        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h2 class="h6">Information</h2>
+        <ul class="list-unstyled">
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Use</a></li>
+                    <li><a href="/disclaimer.html">Disclaimer</a></li>
+                  </ul>
+      </div>
+    </div>
+    <p class="small text-center mt-3 mb-0">&copy; 2026 ToolNest</p>
+  </div>
+</footer>
+<div id="toast" class="tn-toast" role="status" aria-live="polite"></div>
+<script>window.TN = {base: "", loggedIn: false, userId: 0};</script>
+<script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/supabase.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/timetable.js"></script>
+</body>
+</html>
